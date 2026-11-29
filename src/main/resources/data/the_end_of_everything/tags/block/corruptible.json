@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:base_stone_overworld",
+    "#minecraft:leaves",
+    "#minecraft:sand",
+    "minecraft:gravel",
+    "minecraft:cobblestone",
+    "minecraft:short_grass",
+    "minecraft:tall_grass"
+  ]
+}

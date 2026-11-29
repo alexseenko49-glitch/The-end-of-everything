@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "the_end_of_everything:cosmic_ash"
+  },
+  "result": { "id": "the_end_of_everything:void_stone", "count": 1 }
+}

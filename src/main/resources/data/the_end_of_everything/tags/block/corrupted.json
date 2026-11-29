@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "the_end_of_everything:corrupted_dirt",
+    "the_end_of_everything:void_stone",
+    "the_end_of_everything:cosmic_ash",
+    "the_end_of_everything:singularity_residue",
+    "the_end_of_everything:anomalous_crystal"
+  ]
+}

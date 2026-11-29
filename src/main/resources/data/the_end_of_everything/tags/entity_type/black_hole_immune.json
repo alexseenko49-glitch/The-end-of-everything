@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "the_end_of_everything:black_hole",
+    "the_end_of_everything:white_hole",
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    "minecraft:marker",
+    "minecraft:block_display",
+    "minecraft:item_display",
+    "minecraft:text_display",
+    "minecraft:interaction"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:book", "the_end_of_everything:void_essence"],
+  "result": { "id": "the_end_of_everything:anomaly_journal", "count": 1 }
+}

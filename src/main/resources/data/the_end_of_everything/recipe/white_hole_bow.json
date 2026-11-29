@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["minecraft:bow", "the_end_of_everything:white_hole_shard", "the_end_of_everything:white_hole_shard", "the_end_of_everything:white_hole_shard"],
+  "result": { "id": "the_end_of_everything:white_hole_bow", "count": 1 }
+}

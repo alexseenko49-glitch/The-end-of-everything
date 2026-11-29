@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "the_end_of_everything",
+	"version": "${version}",
+	"name": "The End of Everything",
+	"description": "An ancient seal holds back a black hole. Break it, and the universe begins to end. Hunt small black holes, raise a White Hole, and restore cosmic balance.",
+	"authors": ["The End of Everything Team"],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/the_end_of_everything/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.theendofeverything.TheEndOfEverything"],
+		"client": ["com.theendofeverything.client.TheEndOfEverythingClient"]
+	},
+	"mixins": [
+		"the_end_of_everything.mixins.json",
+		{
+			"config": "the_end_of_everything.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
