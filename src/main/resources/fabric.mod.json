@@ -14,7 +14,6 @@
 		"client": ["com.theendofeverything.client.TheEndOfEverythingClient"]
 	},
 	"mixins": [
-		"the_end_of_everything.mixins.json",
 		{
 			"config": "the_end_of_everything.client.mixins.json",
 			"environment": "client"

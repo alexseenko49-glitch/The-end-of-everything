@@ -76,7 +76,13 @@ public enum BlackHoleStage {
 
 	/** Event horizon (core) radius: entities that get this close are destroyed. */
 	public double coreRadius() {
-		return 1.0 + level * 0.75;
+		return switch (level) {
+			case 1 -> 1.5;
+			case 2 -> 3.0;
+			case 3 -> 6.0;
+			case 4 -> 12.0;
+			default -> 24.0;
+		};
 	}
 
 	public boolean isFinal() {
