@@ -171,8 +171,9 @@ public final class BlackHoleManager {
 			debris.setPosition(pos.getX(), pos.getY(), pos.getZ());
 			debris.setTeleportDuration(2);
 			debris.addCommandTag(DEBRIS_TAG);
-			if (world.spawnEntity(debris)) {
-				DEBRIS.add(debris);
+			DEBRIS.add(debris); // tracked before spawning so the orphan cleanup on entity load keeps it
+			if (!world.spawnEntity(debris)) {
+				DEBRIS.remove(debris);
 			}
 		} else if (RANDOM.nextFloat() < 0.15f) {
 			world.spawnParticles(ModParticles.VOID_PARTICLE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 2, 0.3, 0.3, 0.3, 0.02);

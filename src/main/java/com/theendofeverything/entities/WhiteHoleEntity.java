@@ -298,7 +298,7 @@ public class WhiteHoleEntity extends MobEntity {
 	@Override
 	public void tick() {
 		super.tick();
-		if (!(this.getEntityWorld() instanceof ServerWorld world)) {
+		if (!(this.getEntityWorld() instanceof ServerWorld world) || !this.isAlive()) {
 			return;
 		}
 		if (this.age % 20 == 0 && this.getHealth() < this.getMaxHealth()) {

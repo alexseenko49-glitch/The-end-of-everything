@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "the_end_of_everything_test",
+	"version": "1.0.0",
+	"name": "The End of Everything - GameTests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["com.theendofeverything.gametest.TeoeGameTests"],
+		"fabric-client-gametest": ["com.theendofeverything.gametest.TeoeClientGameTest"]
+	},
+	"depends": {
+		"the_end_of_everything": "*",
+		"fabric-gametest-api-v1": "*"
+	}
+}

@@ -32,10 +32,12 @@ public final class SmallBlackHoleSpawner {
 
 	public static void tick(MinecraftServer server, EndState state, long tick) {
 		ModConfig config = ConfigManager.get();
-		if (!config.smallHolesEnabled || tick % config.smallHolesIntervalTicks != 0) {
+		boolean catastrophe = state.phase().isCatastrophe();
+		// attempts happen twice as often while the catastrophe is active
+		int interval = catastrophe ? Math.max(20, config.smallHolesIntervalTicks / 2) : config.smallHolesIntervalTicks;
+		if (!config.smallHolesEnabled || tick % interval != 0) {
 			return;
 		}
-		boolean catastrophe = state.phase().isCatastrophe();
 		if (!catastrophe && !config.smallHolesBeforeEvent) {
 			return;
 		}

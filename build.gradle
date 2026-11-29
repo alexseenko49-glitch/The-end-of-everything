@@ -17,6 +17,13 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	runConfigs.configureEach {
+		if (name == "gameTest") {
+			// JUnit-style XML report of the server GameTests (useful for CI)
+			vmArg "-Dfabric-api.gametest.report-file=${project.layout.buildDirectory.file("test-results/gametest/TEST-gametest.xml").get().asFile.absolutePath}"
+		}
+	}
+
 	mods {
 		"the_end_of_everything" {
 			sourceSet sourceSets.main
@@ -30,8 +37,9 @@ fabricApi {
 		createSourceSet = true
 		modId = "the_end_of_everything_test"
 		enableGameTests = true
-		enableClientGameTests = false
+		enableClientGameTests = true
 		eula = true
+		clearRunDirectory = true
 	}
 }
 
@@ -78,4 +86,20 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_${inputs.properties.archivesName}" }
 	}
+}
+
+// Every GameTest run starts from a freshly generated world (tests also verify the seal placement
+// that happens on first world load) and the EULA is accepted for the headless test server.
+tasks.named("runGameTest").configure {
+	def runDir = file("build/run/gameTest")
+	doFirst {
+		project.delete(new File(runDir, "world"))
+		runDir.mkdirs()
+		new File(runDir, "eula.txt").text = "eula=true\n"
+	}
+}
+
+// Allows piping console commands (e.g. "stop") into a headless `./gradlew runServer`.
+tasks.named("runServer").configure {
+	standardInput = System.in
 }

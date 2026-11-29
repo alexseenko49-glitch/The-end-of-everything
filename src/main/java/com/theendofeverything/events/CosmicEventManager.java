@@ -44,7 +44,9 @@ public final class CosmicEventManager {
 			return;
 		}
 		boolean catastrophe = state.phase().isCatastrophe();
-		int interval = catastrophe ? config.cosmicEventIntervalTicks : config.cosmicEventDormantIntervalTicks;
+		// Events become more frequent as the black hole grows (stage I: x0.8 ... stage V: x2.0).
+		double interval = catastrophe ? config.cosmicEventIntervalTicks / (0.5 + 0.3 * state.stage().level())
+			: config.cosmicEventDormantIntervalTicks;
 		// rolled once per second: chance = 20 / interval
 		if (RANDOM.nextDouble() >= 20.0 / interval) {
 			return;

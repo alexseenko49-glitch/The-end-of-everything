@@ -76,8 +76,10 @@ public final class FarBlackHoleRenderer {
 			double dist = rel.length();
 			if (dist <= ConfigManager.get().blackHoleRenderDistance && !isNear(dist * dist)) {
 				float coreRadius = s.coreRadius();
-				if (dist > 600) {
-					coreRadius = (float) Math.max(coreRadius, dist * 0.006);
+				if (dist > 300) {
+					// Late stages loom over the horizon: minimum apparent size grows with distance.
+					float boost = s.stage() >= 5 ? 0.05f : s.stage() == 4 ? 0.03f : 0.01f;
+					coreRadius = (float) Math.max(coreRadius, dist * boost);
 				}
 				double scale = dist > safe ? safe / dist : 1.0;
 				Vec3d drawPos = rel.multiply(scale);

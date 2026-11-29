@@ -37,11 +37,8 @@ jobs:
       - name: Run unit tests
         run: ./gradlew test --stacktrace
 
-      - name: Build
+      - name: Build (includes server GameTests)
         run: ./gradlew build --stacktrace
-
-      - name: Run Fabric GameTests (headless server)
-        run: ./gradlew runGametest --stacktrace
 
       - name: Verify build output
         id: jar
