@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "the_end_of_everything:item/white_hole_core"
+  }
+}

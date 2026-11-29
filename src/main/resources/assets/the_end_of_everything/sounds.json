@@ -1,0 +1,198 @@
+{
+  "black_hole.hum": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:black_hole/hum",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.black_hole.hum"
+  },
+  "black_hole.roar": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:black_hole/roar",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.black_hole.roar"
+  },
+  "black_hole.consume": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:black_hole/consume1",
+        "stream": false
+      },
+      {
+        "name": "the_end_of_everything:black_hole/consume2",
+        "stream": false
+      },
+      {
+        "name": "the_end_of_everything:black_hole/consume3",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.black_hole.consume"
+  },
+  "black_hole.hit": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:black_hole/hit",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.black_hole.hit"
+  },
+  "black_hole.spawn": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:black_hole/spawn",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.black_hole.spawn"
+  },
+  "small_black_hole.ambient": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:small_black_hole/ambient",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.small_black_hole.ambient"
+  },
+  "small_black_hole.hurt": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:small_black_hole/hurt",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.small_black_hole.hurt"
+  },
+  "small_black_hole.death": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:small_black_hole/death",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.small_black_hole.death"
+  },
+  "white_hole.ambient": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:white_hole/ambient1",
+        "stream": false
+      },
+      {
+        "name": "the_end_of_everything:white_hole/ambient2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.white_hole.ambient"
+  },
+  "white_hole.tame": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:white_hole/tame",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.white_hole.tame"
+  },
+  "white_hole.evolve": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:white_hole/evolve",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.white_hole.evolve"
+  },
+  "white_hole.eject": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:white_hole/eject",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.white_hole.eject"
+  },
+  "seal.break": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:seal/break",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.seal.break"
+  },
+  "anomaly.whisper": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:anomaly/whisper1",
+        "stream": false
+      },
+      {
+        "name": "the_end_of_everything:anomaly/whisper2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.anomaly.whisper"
+  },
+  "anomaly.rumble": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:anomaly/rumble",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.anomaly.rumble"
+  },
+  "countdown.pulse": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:countdown/pulse",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.countdown.pulse"
+  },
+  "bow.charge": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:bow/charge",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.bow.charge"
+  },
+  "bow.shoot": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:bow/shoot",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.bow.shoot"
+  },
+  "cosmic_rebirth": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:event/cosmic_rebirth",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.cosmic_rebirth"
+  },
+  "cosmic_event": {
+    "sounds": [
+      {
+        "name": "the_end_of_everything:event/cosmic_event",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_end_of_everything.cosmic_event"
+  }
+}

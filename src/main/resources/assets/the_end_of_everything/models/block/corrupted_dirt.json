@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "the_end_of_everything:block/corrupted_dirt_top",
+    "side": "the_end_of_everything:block/corrupted_dirt_side",
+    "bottom": "the_end_of_everything:block/corrupted_dirt"
+  }
+}
