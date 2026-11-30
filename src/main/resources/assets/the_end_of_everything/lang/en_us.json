@@ -156,6 +156,8 @@
   "command.the_end_of_everything.skip.failed": "Nothing to skip.",
   "command.the_end_of_everything.stage.success": "Black hole stage changed.",
   "command.the_end_of_everything.stage.failed": "There is no black hole.",
+  "command.the_end_of_everything.stage.invalid": "Unknown stage \"%s\". Use I, II, III, IV, V (or 1–5).",
+  "command.the_end_of_everything.stage.set": "Black hole set to stage %s: %s.",
   "command.the_end_of_everything.hp.success": "Black hole HP changed.",
   "command.the_end_of_everything.hp.failed": "There is no black hole.",
   "command.the_end_of_everything.spawnsmall.success": "Small black hole spawned.",

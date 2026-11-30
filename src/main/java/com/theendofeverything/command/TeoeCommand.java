@@ -2,11 +2,14 @@ package com.theendofeverything.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.theendofeverything.anomalies.AnomalyTracker;
 import com.theendofeverything.anomalies.SmallBlackHoleSpawner;
 import com.theendofeverything.blackhole.BlackHoleManager;
+import com.theendofeverything.blackhole.BlackHoleStage;
 import com.theendofeverything.config.ConfigManager;
 import com.theendofeverything.data.EndState;
 import com.theendofeverything.data.WorldPhase;
@@ -33,7 +36,10 @@ public final class TeoeCommand {
 	}
 
 	public static void init() {
-		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> register(dispatcher));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+			register(dispatcher);
+			registerStageShortcut(dispatcher);
+		});
 	}
 
 	public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
@@ -51,8 +57,7 @@ public final class TeoeCommand {
 				return feedback(ctx, ok, "command.the_end_of_everything.start");
 			}))
 			.then(CommandManager.literal("skip").executes(ctx -> feedback(ctx, CatastropheManager.skipCountdown(ctx.getSource().getServer()), "command.the_end_of_everything.skip")))
-			.then(CommandManager.literal("stage").then(CommandManager.argument("stage", IntegerArgumentType.integer(1, 5)).executes(ctx ->
-				feedback(ctx, CatastropheManager.setStage(ctx.getSource().getServer(), IntegerArgumentType.getInteger(ctx, "stage")), "command.the_end_of_everything.stage"))))
+			.then(CommandManager.literal("stage").then(stageArgument()))
 			.then(CommandManager.literal("hp").then(CommandManager.argument("hp", IntegerArgumentType.integer(0, 10000)).executes(ctx -> {
 				MinecraftServer server = ctx.getSource().getServer();
 				if (!EndState.get(server).phase().hasBlackHole()) {
@@ -87,6 +92,48 @@ public final class TeoeCommand {
 				ConfigManager.load(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("the_end_of_everything.json"));
 				return feedback(ctx, true, "command.the_end_of_everything.reload");
 			})));
+	}
+
+	/**
+	 * {@code /stage <stage>} — shortcut for {@code /teoe stage}. Accepts Roman numerals ({@code /stage IV}),
+	 * numbers ({@code /stage 4}) or stage names ({@code /stage apocalypse}). If no black hole exists yet
+	 * (dormant world, running countdown or saved world) it is formed first at the seal location.
+	 */
+	private static void registerStageShortcut(CommandDispatcher<ServerCommandSource> dispatcher) {
+		dispatcher.register(CommandManager.literal("stage")
+			.requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
+			.then(stageArgument()));
+	}
+
+	private static RequiredArgumentBuilder<ServerCommandSource, String> stageArgument() {
+		return CommandManager.argument("stage", StringArgumentType.word())
+			.suggests((ctx, builder) -> {
+				for (BlackHoleStage stage : BlackHoleStage.values()) {
+					builder.suggest(stage.roman(), Text.translatable(stage.translationKey()));
+				}
+				return builder.buildFuture();
+			})
+			.executes(TeoeCommand::setStage);
+	}
+
+	private static int setStage(CommandContext<ServerCommandSource> ctx) {
+		String input = StringArgumentType.getString(ctx, "stage");
+		BlackHoleStage stage = BlackHoleStage.parse(input).orElse(null);
+		if (stage == null) {
+			ctx.getSource().sendError(Text.translatable("command.the_end_of_everything.stage.invalid", input));
+			return 0;
+		}
+		MinecraftServer server = ctx.getSource().getServer();
+		if (!EndState.get(server).phase().hasBlackHole()) {
+			CatastropheManager.skipCountdown(server);
+		}
+		if (!CatastropheManager.setStage(server, stage.level())) {
+			ctx.getSource().sendError(Text.translatable("command.the_end_of_everything.stage.failed"));
+			return 0;
+		}
+		ctx.getSource().sendFeedback(() -> Text.translatable("command.the_end_of_everything.stage.set",
+			stage.roman(), Text.translatable(stage.translationKey())), true);
+		return stage.level();
 	}
 
 	private static int feedback(CommandContext<ServerCommandSource> ctx, boolean ok, String key) {

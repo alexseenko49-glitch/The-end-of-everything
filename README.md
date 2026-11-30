@@ -42,7 +42,8 @@ JAR появится в `build/libs/` (файл без `-sources`). Команд
 
 ### Команды (уровень оператора 2)
 
-`/teoe status | seal | start | skip | stage <1-5> | hp <n> | spawnsmall | event <type> | whitehole stage <1-6> | reset | reload`
+- `/stage <I–V>` — поставить стадию чёрной дыры, например `/stage IV`. Также принимает числа (`/stage 4`) и названия (`/stage apocalypse`). Подсказки по Tab. Если чёрной дыры ещё нет, она сначала появится над печатью.
+- `/teoe status | seal | start | skip | stage <I–V> | hp <n> | spawnsmall | event <type> | whitehole stage <1-6> | reset | reload`
 
 ### Конфигурация
 

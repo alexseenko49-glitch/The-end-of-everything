@@ -104,6 +104,23 @@ public enum BlackHoleStage {
 	}
 
 	/** Roman numeral for display. */
+	/**
+	 * Parses a stage typed by a player: a Roman numeral ({@code IV}), an Arabic number ({@code 4})
+	 * or the stage name ({@code apocalypse}, {@code absolute_devourer}). Case-insensitive.
+	 */
+	public static java.util.Optional<BlackHoleStage> parse(String input) {
+		if (input == null) {
+			return java.util.Optional.empty();
+		}
+		String s = input.trim().toUpperCase(java.util.Locale.ROOT).replace('-', '_');
+		for (BlackHoleStage stage : values()) {
+			if (s.equals(stage.roman()) || s.equals(Integer.toString(stage.level)) || s.equals(stage.name())) {
+				return java.util.Optional.of(stage);
+			}
+		}
+		return java.util.Optional.empty();
+	}
+
 	public String roman() {
 		return switch (level) {
 			case 1 -> "I";

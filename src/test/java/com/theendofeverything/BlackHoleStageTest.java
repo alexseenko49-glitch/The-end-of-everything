@@ -89,4 +89,23 @@ class BlackHoleStageTest {
 		assertEquals(0.0, HitMath.pullAcceleration(1.0, 100, 100));
 		assertEquals(0.0, HitMath.pullAcceleration(1.0, 150, 100));
 	}
+
+	@Test
+	void parsesRomanArabicAndNames() {
+		assertEquals(BlackHoleStage.AWAKENING, BlackHoleStage.parse("I").orElseThrow());
+		assertEquals(BlackHoleStage.CONSUMPTION, BlackHoleStage.parse("ii").orElseThrow());
+		assertEquals(BlackHoleStage.DEVOURER, BlackHoleStage.parse("3").orElseThrow());
+		assertEquals(BlackHoleStage.APOCALYPSE, BlackHoleStage.parse("IV").orElseThrow());
+		assertEquals(BlackHoleStage.APOCALYPSE, BlackHoleStage.parse(" apocalypse ").orElseThrow());
+		assertEquals(BlackHoleStage.ABSOLUTE_DEVOURER, BlackHoleStage.parse("V").orElseThrow());
+		assertEquals(BlackHoleStage.ABSOLUTE_DEVOURER, BlackHoleStage.parse("absolute-devourer").orElseThrow());
+		for (BlackHoleStage stage : BlackHoleStage.values()) {
+			assertEquals(stage, BlackHoleStage.parse(stage.roman()).orElseThrow());
+		}
+		assertTrue(BlackHoleStage.parse("VI").isEmpty());
+		assertTrue(BlackHoleStage.parse("0").isEmpty());
+		assertTrue(BlackHoleStage.parse("IIII").isEmpty());
+		assertTrue(BlackHoleStage.parse("").isEmpty());
+		assertTrue(BlackHoleStage.parse(null).isEmpty());
+	}
 }

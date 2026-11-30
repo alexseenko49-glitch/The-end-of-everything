@@ -156,6 +156,8 @@
   "command.the_end_of_everything.skip.failed": "Нечего пропускать.",
   "command.the_end_of_everything.stage.success": "Стадия чёрной дыры изменена.",
   "command.the_end_of_everything.stage.failed": "Чёрной дыры нет.",
+  "command.the_end_of_everything.stage.invalid": "Неизвестная стадия «%s». Используйте I, II, III, IV, V (или 1–5).",
+  "command.the_end_of_everything.stage.set": "Чёрная дыра переведена в стадию %s: %s.",
   "command.the_end_of_everything.hp.success": "ОЗ чёрной дыры изменены.",
   "command.the_end_of_everything.hp.failed": "Чёрной дыры нет.",
   "command.the_end_of_everything.spawnsmall.success": "Малая чёрная дыра создана.",
